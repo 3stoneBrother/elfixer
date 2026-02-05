@@ -1,12 +1,56 @@
 # ELFixer
 
-A tool to fix and patch ELF (Executable and Linkable Format) binaries.
+A tool for repairing and analyzing ELF/SO files.
 
 ## Features
 
-- Fix corrupted ELF headers
-- Patch ELF binaries for analysis
-- Support multiple architectures
+- Section header reconstruction from PT_DYNAMIC
+- Memory dump file repair
+- Relocation and symbol table fixing
+- ELF32 and ELF64 formats support
+
+## Usage
+
+```bash
+elfixer [command]
+```
+
+### Available Commands
+
+| Command | Description |
+|---------|-------------|
+| `analyze` | Analyze ELF file for security features and protections |
+| `extract` | Extract embedded ELF files |
+| `fix` | Fix/repair an ELF file |
+| `info` | Display ELF file information |
+| `report` | Generate analysis report |
+| `script` | Generate analysis scripts for reverse engineering tools |
+| `completion` | Generate the autocompletion script for the specified shell |
+| `help` | Help about any command |
+
+### Global Flags
+
+| Flag | Description |
+|------|-------------|
+| `-d, --debug` | Enable debug output |
+| `-v, --verbose` | Enable verbose output |
+| `-h, --help` | Help for elfixer |
+
+### Examples
+
+```bash
+# Fix a corrupted ELF file
+elfixer fix input.so -o output.so
+
+# Analyze security features
+elfixer analyze target.so
+
+# Generate IDA script
+elfixer script --ida target.so
+
+# Display ELF information
+elfixer info target.so
+```
 
 ## Build
 
@@ -17,8 +61,6 @@ go build -trimpath -ldflags="-s -w" -o elfixer ./cmd/elfixer
 ```
 
 ### Cross-platform Build
-
-Build for all supported platforms:
 
 ```bash
 # Linux amd64
@@ -41,12 +83,6 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o elfixer-windows
 
 - `-trimpath`: Remove file system paths from the resulting binary
 - `-ldflags="-s -w"`: Strip symbol table and debug information
-
-## Usage
-
-```bash
-./elfixer <input_file> [options]
-```
 
 ## License
 
