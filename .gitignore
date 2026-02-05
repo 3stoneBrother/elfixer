@@ -1,6 +1,6 @@
-# Binaries
-elfixer
-elfixer-*
+# Binaries (only in root)
+/elfixer
+/elfixer-*
 *.exe
 
 # Build output
